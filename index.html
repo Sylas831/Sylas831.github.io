@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>母亲节快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            overflow: hidden;
+        }
+        /* 页面容器 */
+        .page {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease;
+        }
+        .page.active {
+            display: flex;
+            opacity: 1;
+        }
+        /* 第一页：信封页 */
+        #page1 {
+            background-color: #f8f6dc;
+        }
+        .envelope {
+            width: 200px;
+            height: 150px;
+            background: #ffe6ec;
+            border: 2px solid #333;
+            border-radius: 10px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-top: 75px solid #ffccd5;
+        }
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 26px;
+            background: #ff6b9d;
+            border-radius: 50% 50% 0 0;
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+        .heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30px;
+            height: 26px;
+            background: #ff6b9d;
+            border-radius: 50% 50% 0 0;
+            transform: rotate(90deg);
+        }
+        .tip-text {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 40px;
+        }
+        .open-btn {
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 182, 193, 0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            color: #ff6b9d;
+            cursor: pointer;
+            animation: bounce 1.5s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        /* 第二页：元素淡入页 */
+        #page2 {
+            background-color: #ffb6c1;
+        }
+        .decoration-item {
+            position: absolute;
+            opacity: 0;
+            transition: all 1s ease;
+        }
+        .decoration-item.show {
+            opacity: 1;
+        }
+        .title {
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 60px;
+            color: #ff1493;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 #fff;
+        }
+        .mom-icon {
+            top: 40%;
+            left: 15%;
+            font-size: 100px;
+        }
+        .heart1 {
+            top: 35%;
+            left: 40%;
+            font-size: 80px;
+            color: #9370db;
+        }
+        .heart2 {
+            top: 35%;
+            right: 20%;
+            font-size: 100px;
+            color: #ff6347;
+        }
+        .text-love {
+            bottom: 30%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: #ff4500;
+            font-weight: bold;
+        }
+        .banner {
+            bottom: 10%;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 50px;
+            color: #dc143c;
+        }
+        /* 第三页：打字机效果页 */
+        #page3 {
+            background-color: #ffb6c1;
+        }
+        .typewriter-box {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 600px;
+            font-size: 20px;
+            color: #ff1493;
+            line-height: 1.8;
+            opacity: 0;
+        }
+        .typewriter-box.show {
+            opacity: 1;
+        }
+        .flower-footer {
+            position: absolute;
+            bottom: 5%;
+            font-size: 120px;
+            color: #ff6b9d;
+        }
+    </style>
+</head>
+<body>
+<!-- 第一页：信封页 -->
+<div id="page1" class="page active">
+    <div class="envelope">
+        <div class="heart"></div>
+    </div>
+    <div class="tip-text">您有一份新的祝福</div>
+    <div class="open-btn" id="openBtn">拆开<br>看看</div>
+</div>
+
+<!-- 第二页：元素淡入页 -->
+<div id="page2" class="page">
+    <div class="decoration-item title">母亲节快乐</div>
+    <div class="decoration-item mom-icon">👩</div>
+    <div class="decoration-item heart1">💜</div>
+    <div class="decoration-item heart2">🧡 LOVE YOU MOM</div>
+    <div class="decoration-item text-love">妈妈，您辛苦了</div>
+    <div class="decoration-item banner">🎉 节日快乐 🎉</div>
+</div>
+
+<!-- 第三页：打字机效果页 -->
+<div id="page3" class="page">
+    <div class="typewriter-box" id="typewriterBox">
+        <div id="typeText"></div>
+    </div>
+    <div class="flower-footer">🌸</div>
+</div>
+
+<script>
+    // 页面切换逻辑
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const page3 = document.getElementById('page3');
+    const openBtn = document.getElementById('openBtn');
+    const decorationItems = document.querySelectorAll('.decoration-item');
+    const typewriterBox = document.getElementById('typewriterBox');
+    const typeText = document.getElementById('typeText');
+
+    // 祝福文字
+    const message = `To 我最最亲爱的妈咪
+你先是你自己 然后才是我的妈妈
+我总是在向前奔跑
+你却用一生祈祷我平安
+宇宙洪荒 生命浩瀚
+但只有你和我 共享过心跳
+你是坚韧的大树 也是温柔的阳光
+长安宁 岁无忧 祝妈妈母亲节快乐
+愿您岁岁平安 万事顺遂
+——陈森烁`;
+
+    // 点击按钮，切换到第二页
+    openBtn.addEventListener('click', () => {
+        page1.classList.remove('active');
+        page2.classList.add('active');
+        // 元素逐个淡入
+        let delay = 0;
+        decorationItems.forEach((item, index) => {
+            setTimeout(() => {
+                item.classList.add('show');
+            }, delay);
+            delay += 300;
+        });
+        // 第二页显示完后，切换到第三页
+        setTimeout(() => {
+            page2.classList.remove('active');
+            page3.classList.add('active');
+            typewriterBox.classList.add('show');
+            // 打字机效果
+            let i = 0;
+            const typeInterval = setInterval(() => {
+                if (i < message.length) {
+                    typeText.textContent += message.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeInterval);
+                }
+            }, 100);
+        }, 2500);
+    });
+</script>
+</body>
+</html>
